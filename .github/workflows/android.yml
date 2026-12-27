@@ -1,3 +1,4 @@
+
 name: Build Private Android APK v3
 
 on:
@@ -27,6 +28,7 @@ jobs:
         run: |
           mkdir -p _v3
           unzip -qo JobSolution_SuperApp_v3_Clean_APK_Project.zip -d _v3
+          python3 -c "p='_v3/app/build.gradle'; q=chr(39); s=open(p).read().replace('dependencies {', 'dependencies {\n    implementation platform('+q+'org.jetbrains.kotlin:kotlin-bom:1.8.22'+q+')'); open(p,'w').write(s)"
 
       - name: Build Debug APK
         working-directory: _v3
