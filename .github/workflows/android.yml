@@ -1,5 +1,4 @@
-
-name: Build Private Android APK v3
+name: Build Private Android APK v4 AutoResume
 
 on:
   push:
@@ -24,22 +23,21 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Unzip clean v3 project
+      - name: Unzip v4 AutoResume project
         run: |
-          mkdir -p _v3
-          unzip -qo JobSolution_SuperApp_v3_Clean_APK_Project.zip -d _v3
-          python3 -c "p='_v3/app/build.gradle'; q=chr(39); s=open(p).read().replace('dependencies {', 'dependencies {\n    implementation platform('+q+'org.jetbrains.kotlin:kotlin-bom:1.8.22'+q+')'); open(p,'w').write(s)"
+          mkdir -p _v4
+          unzip -qo JobSolution_SuperApp_v4_AutoResume_APK_Project.zip -d _v4
 
       - name: Build Debug APK
-        working-directory: _v3
+        working-directory: _v4
         run: gradle assembleDebug --no-daemon
 
       - name: Copy APK
-        run: cp _v3/app/build/outputs/apk/debug/app-debug.apk JobSolution_SuperApp_v3.apk
+        run: cp _v4/app/build/outputs/apk/debug/app-debug.apk JobSolution_SuperApp_v4_AutoResume.apk
 
       - name: Upload Downloadable APK
         uses: actions/upload-artifact@v4
         with:
-          name: JobSolution_SuperApp_v3_APK
-          path: JobSolution_SuperApp_v3.apk
+          name: JobSolution_SuperApp_v4_AutoResume_APK
+          path: JobSolution_SuperApp_v4_AutoResume.apk
           retention-days: 90
