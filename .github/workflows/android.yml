@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p _v4
           unzip -qo JobSolution_SuperApp_v4_AutoResume_APK_Project.zip -d _v4
+          printf '\ndependencies {\n    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")\n}\n' >> _v4/app/build.gradle
 
       - name: Build Debug APK
         working-directory: _v4
